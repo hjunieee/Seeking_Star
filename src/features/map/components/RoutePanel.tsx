@@ -38,7 +38,7 @@ export function RoutePanel({
       className={
         isMobileSheet
           ? "w-full text-cream pb-2"
-          : "overflow-y-auto border-r border-cream/12 bg-[#091927] px-7 py-6"
+          : "h-full overflow-y-auto overflow-x-hidden border-r border-cream/12 bg-[#091927] px-7 py-6"
       }
     >
       {!isMobileSheet && (
@@ -55,7 +55,7 @@ export function RoutePanel({
       {quickCandidates.length > 1 && onSelectCandidate && (
         <div className="mb-4">
           <div className="mb-1.5 text-[10px] font-medium text-cream/55">후보 경로 비교</div>
-          <div className="flex gap-1.5 overflow-x-auto pb-1 scrollbar-none">
+          <div className="flex flex-wrap gap-1.5">
             {quickCandidates.map((item, idx) => {
               const active = item.id === destination.id;
               return (
@@ -65,7 +65,7 @@ export function RoutePanel({
                   aria-pressed={active}
                   onClick={() => onSelectCandidate(item.id)}
                   className={cn(
-                    "shrink-0 rounded-full border px-2.5 py-1 text-[11px] font-medium transition-colors",
+                    "max-w-full truncate rounded-full border px-2.5 py-1 text-[11px] font-medium transition-colors",
                     active
                       ? "border-gold bg-gold text-ink font-bold"
                       : "border-cream/20 bg-white/5 text-cream/75 hover:border-cream/40 hover:text-cream"
@@ -80,7 +80,7 @@ export function RoutePanel({
       )}
 
       <div className="flex items-start justify-between gap-3">
-        <h1 className="my-2 font-display text-[26px] font-bold leading-[1.2] tracking-[-.03em] md:text-[30px]">
+        <h1 className="my-2 min-w-0 font-display text-[26px] font-bold leading-[1.2] tracking-[-.03em] md:text-[30px]">
           {planner.departure}에서<br />
           <em className="not-italic text-gold-light">{destination.name}</em>까지
         </h1>
